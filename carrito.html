@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#5b21b6">
+<title>Mi carrito · FonoJex Pro</title>
+<script>(function(){try{var d=document.documentElement,t=null;try{t=localStorage.getItem("fjx-theme")}catch(e){}if(t!=="dark"&&t!=="light")t=matchMedia("(prefers-color-scheme:dark)").matches?"dark":"light";d.setAttribute("data-theme",t);var m=document.querySelector("meta[name=theme-color]");if(m)m.setAttribute("content",t==="dark"?"#0e0a1d":"#5b21b6")}catch(e){}})()</script>
+<link rel="apple-touch-icon" href="img/icon-180.png"><link rel="icon" href="img/favicon.png"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Sora:wght@600;700;800&display=swap" rel="stylesheet"><link rel="stylesheet" href="css/styles.css">
+<link rel="stylesheet" href="css/carrito.css">
+<script src="js/config.js"></script>
+</head>
+<body data-page="carrito">
+<header class="ck-hdr">
+  <a class="ck-back" href="index.html#equipos" aria-label="Volver al catálogo">←</a>
+  <a class="brand" href="index.html"><img src="img/logo.webp" alt="" width="40" height="40"><span>Fono<b>Jex</b> Pro</span></a>
+  <button type="button" class="ck-tema" id="ckTema" aria-label="Cambiar entre modo claro y oscuro">◐</button>
+</header>
+<main id="cart" class="ck" data-v="a">
+  <h1 class="ck-t">Mi carrito</h1>
+  <ol class="ck-steps" aria-label="Pasos de la compra"><li>Carrito</li><li>Tus datos</li><li>Enviar</li></ol>
+  <div class="ck-grid">
+    <div class="cart-b ck-card">
+      <section class="cv cv-a"><ul class="cart-list" id="cartList"></ul>
+        <label class="cart-nota" id="cartNotaW">Nota o comentario (opcional)<textarea id="cNota" rows="2" maxlength="300" placeholder="Color, zona de entrega…"></textarea></label></section>
+      <section class="cv cv-b" hidden><button type="button" class="cart-back" id="cartBack">← Volver al carrito</button>
+        <h4>Un paso antes de comprar</h4><p class="cart-sub">Regístrate una sola vez y sigue tu compra por WhatsApp. Tu carrito se queda guardado.</p><div id="cartReg"></div></section>
+      <section class="cv cv-c" hidden><div class="rgf-ok"><b>✔ ¡Registro listo!</b><p id="cartOkTx"></p><p class="cart-sum" id="cartSum"></p>
+        <button type="button" class="btn cart-send" id="cartGo">Revisar y enviar mi proforma</button>
+        <button type="button" class="cart-back" id="cartBack2">← Revisar mi carrito</button></div></section>
+    </div>
+    <aside class="cart-ft ck-card" aria-label="Resumen del pedido">
+      <h2 class="res-t">Resumen de compra</h2>
+      <dl class="res">
+        <div><dt id="resN">Subtotal</dt><dd id="resSub">S/ 0.00</dd></div>
+        <div><dt>Delivery</dt><dd id="resDel">Por coordinar</dd></div>
+        <div><dt>Mica de vidrio de regalo</dt><dd id="resMica">Gratis</dd></div>
+        <div><dt>Forma de pago</dt><dd id="resPago">Sin elegir</dd></div>
+      </dl>
+      <div class="cart-tot"><span>Total</span><b id="cartTot">S/ 0.00</b></div>
+      <p class="cart-ship" id="cartShip"></p><p class="cart-who" id="cartWho" hidden></p><p class="cart-msg" id="cartMsg" role="status" hidden></p>
+      <div class="cart-act"><button type="button" class="btn cart-send" id="cartSend">Comprar ahora</button>
+        <a class="btn btn-o" href="index.html#equipos">Seguir viendo</a>
+        <button type="button" class="cart-clear" id="cartClear">Vaciar carrito</button></div>
+      <p class="fine">La tienda confirma disponibilidad y entrega por WhatsApp. El pago no se cobra en la web.</p>
+    </aside>
+  </div>
+</main>
+<script>
+document.getElementById('ckTema').onclick = function () {
+  var r = document.documentElement, t = r.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+  r.setAttribute('data-theme', t); try { localStorage.setItem('fjx-theme', t); } catch (e) {}
+};
+</script>
+<script src="js/catalogo.js"></script>
+<script src="js/vendor/sweetalert2.all.min.js" defer></script>
+<script src="js/envio.js" defer></script>
+<script src="js/registro.js" defer></script>
+<script src="js/carrito.js" defer></script>
+</body>
+</html>

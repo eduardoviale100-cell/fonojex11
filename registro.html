@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<title>Recibir promociones | FonoJex Pro</title>
+<meta name="description" content="Regístrate en FonoJex Pro y recibe ofertas y novedades en tu correo.">
+<meta name="theme-color" content="#5b21b6">
+<script>(function(){try{var d=document.documentElement,t=null;try{t=localStorage.getItem("fjx-theme")}catch(e){}if(t!=="dark"&&t!=="light")t=matchMedia("(prefers-color-scheme:dark)").matches?"dark":"light";d.setAttribute("data-theme",t)}catch(e){}})()</script>
+<link rel="icon" href="img/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Sora:wght@600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+<header class="hdr"><div class="wrap hdr-in">
+<a class="brand" href="index.html"><img src="img/logo.webp" alt="" width="44" height="44"><span>Fono<b>Jex</b> Pro</span></a>
+<a class="btn btn-o lg-back" href="index.html">← Volver al inicio</a>
+</div></header>
+<main class="lg"><div class="wrap narrow">
+<h1>Recibir promociones</h1>
+<p class="lead">Regístrate y te avisaremos de ofertas, nuevos equipos y novedades de FonoJex Pro. Te enviamos un correo de bienvenida y puedes darte de baja cuando quieras.</p>
+<div class="rgf-wrap" id="rgMount"></div>
+<p class="fine" style="margin-top:1.2rem">Usamos tus datos solo para contactarte sobre FonoJex Pro y no los compartimos con terceros. Más información en <a href="politicas.html#datos">Protección de datos personales</a>.</p>
+</div></main>
+
+<footer class="ftr"><div class="copy">© <span id="year">2026</span> FonoJex Pro · <a href="index.html">Inicio</a> · <a href="politicas.html">Políticas</a> · <a href="reclamaciones.html">Libro de Reclamaciones</a> · <a href="registro.html">Promociones</a><br><small data-legal hidden></small></div></footer>
+<script src="js/config.js"></script>
+<script src="js/envio.js"></script>
+<script src="js/registro.js"></script>
+<script>document.getElementById('year').textContent=new Date().getFullYear();fjRegistro.montar('#rgMount',{campos:'completo',consent:'unico',canal:true,origen:'web',boton:'Registrarme'});</script>
+</body>
+</html>

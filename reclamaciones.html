@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<title>Libro de Reclamaciones | FonoJex Pro</title>
+<meta name="description" content="Libro de Reclamaciones virtual de FonoJex Pro. Presenta tu reclamo o queja.">
+<meta name="theme-color" content="#5b21b6">
+<script>(function(){try{var d=document.documentElement,t=null;try{t=localStorage.getItem("fjx-theme")}catch(e){}if(t!=="dark"&&t!=="light")t=matchMedia("(prefers-color-scheme:dark)").matches?"dark":"light";d.setAttribute("data-theme",t)}catch(e){}})()</script>
+<link rel="icon" href="img/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Sora:wght@600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+<header class="hdr"><div class="wrap hdr-in">
+<a class="brand" href="index.html"><img src="img/logo.webp" alt="" width="44" height="44"><span>Fono<b>Jex</b> Pro</span></a>
+<a class="btn btn-o lg-back" href="index.html">← Volver al inicio</a>
+</div></header>
+<main class="lg"><div class="wrap narrow">
+<h1>Libro de Reclamaciones</h1>
+<p class="lead">Completa la hoja para registrar tu reclamo o queja. Al enviarla se genera tu constancia para que la guardes o la imprimas.</p>
+
+<form id="hr" class="lg-form" novalidate>
+<fieldset><legend>1. Identificación del consumidor</legend>
+<div class="lg-g"><label>Nombres y apellidos<input name="nombre" required autocomplete="name"></label>
+<label>Tipo de documento<select name="tdoc"><option>DNI</option><option>Carné de extranjería</option><option>Pasaporte</option><option>RUC</option></select></label>
+<label>N.º de documento<input name="doc" required inputmode="numeric" autocomplete="off" maxlength="8" placeholder="8 dígitos"></label>
+<label>Teléfono<input name="tel" required inputmode="tel" autocomplete="tel"></label>
+<label>Correo electrónico<input name="mail" type="email" required autocomplete="email"></label>
+<label>Domicilio<input name="dom" required autocomplete="street-address"></label></div></fieldset>
+
+<fieldset><legend>2. Identificación del bien contratado</legend>
+<div class="lg-g"><label>Producto o servicio<input name="bien" required placeholder="Ej.: Celular Redmi A7 Pro"></label>
+<label>Monto reclamado (S/) <small>(opcional)</small><input name="monto" inputmode="decimal"></label></div></fieldset>
+
+<fieldset><legend>3. Detalle del reclamo o queja</legend>
+<div class="lg-radio"><label><input type="radio" name="tipo" value="Reclamo" checked> <b>Reclamo</b> <small>(disconformidad con el producto o servicio)</small></label>
+<label><input type="radio" name="tipo" value="Queja"> <b>Queja</b> <small>(malestar con la atención, sin relación al producto)</small></label></div>
+<label>Detalle<textarea name="detalle" rows="4" required></textarea></label>
+<label>Pedido del consumidor<textarea name="pedido" rows="3" required placeholder="¿Qué solución esperas?"></textarea></label></fieldset>
+
+<label class="lg-ck"><input type="checkbox" name="ok" required> Declaro que los datos son verdaderos y autorizo su uso para atender este reclamo.</label>
+<input name="web" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0">
+<p class="lg-err" id="err" hidden></p>
+<button class="btn btn-lg" type="submit" style="background:var(--pb,#6d28d9);color:#fff">Generar hoja de reclamación</button>
+</form>
+
+<article id="hoja" class="lg-hoja" hidden aria-live="polite"></article>
+<p class="fine" style="margin-top:1.2rem">Guarda tu constancia. FonoJex Pro responderá a tu reclamo dentro del plazo que establece la normativa vigente de protección al consumidor.</p>
+</div></main>
+
+<footer class="ftr"><div class="copy">© <span id="year">2026</span> FonoJex Pro · <a href="index.html">Inicio</a> · <a href="politicas.html">Políticas</a> · <a href="reclamaciones.html">Libro de Reclamaciones</a> · <a href="registro.html">Promociones</a><br><small data-legal hidden></small></div></footer>
+<script src="js/config.js"></script>
+<script src="js/envio.js"></script>
+<script>document.getElementById('year').textContent=new Date().getFullYear()</script>
+<script>
+(function(){
+  var F=window.FJ||{whatsapp:'51913291289',direccion:''},f=document.getElementById('hr'),h=document.getElementById('hoja'),er=document.getElementById('err'),bt=f.querySelector('button[type=submit]');
+  function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+  function p(x){return String(x).padStart(2,'0')}
+  function aviso(r,mail){
+    if(r===null)return '';
+    var m;
+    if(r.ok&&r.correo)m='✔ Tu hoja quedó registrada y enviamos una copia a <b>'+esc(mail)+'</b>. Si no la ves, revisa la carpeta de spam.';
+    else if(r.ok)m='✔ Tu hoja quedó registrada, pero no pudimos enviar la copia a tu correo. Guarda o imprime esta constancia.';
+    else if(r.error==='demasiados_envios')m='⚠ Ya enviaste varias hojas con este correo en la última hora. Guarda esta constancia o envíala por WhatsApp.';
+    else m='⚠ No pudimos registrar tu hoja en línea. Envíala por WhatsApp o imprímela para dejar constancia.';
+    return '<p style="padding:.7rem 1rem;border-radius:12px;border:1px solid var(--line);background:var(--soft2,#f5f3ff)">'+m+'</p>';
+  }
+  function render(d,r){
+    var prov=[F.razonSocial||'FonoJex Pro',F.ruc?'RUC '+F.ruc:'',F.direccion].filter(Boolean).join(' · ');
+    h.innerHTML='<h2>Hoja de reclamación · '+esc(d.num)+'</h2><p><small>Fecha: '+esc(d.fecha)+'</small></p>'+aviso(r,d.mail)+
+    '<p><b>Proveedor:</b> '+esc(prov)+'</p><p><b>Tipo:</b> '+esc(d.tipo)+'</p>'+
+    '<p><b>Consumidor:</b> '+esc(d.nombre)+' · '+esc(d.doc)+'<br>'+esc(d.tel)+' · '+esc(d.mail)+'<br>'+esc(d.dom)+'</p>'+
+    '<p><b>Bien contratado:</b> '+esc(d.bien)+(d.monto?' · Monto reclamado: S/ '+esc(d.monto):'')+'</p>'+
+    '<p><b>Detalle:</b> '+esc(d.detalle)+'</p><p><b>Pedido del consumidor:</b> '+esc(d.pedido)+'</p>'+
+    '<div class="lg-actions"><button class="btn btn-lg" id="hw" type="button" style="background:#16a34a;color:#fff">Enviar por WhatsApp</button><button class="btn btn-o btn-lg" id="hp" type="button">Imprimir / guardar PDF</button><button class="btn btn-o btn-lg" id="hn" type="button">Nueva hoja</button></div>';
+    h.hidden=false;f.hidden=true;h.scrollIntoView({behavior:'smooth'});
+    var msg='*HOJA DE RECLAMACIÓN '+d.num+'*\n'+d.fecha+'\nTipo: '+d.tipo+'\nConsumidor: '+d.nombre+' ('+d.doc+')\nTel: '+d.tel+' · Correo: '+d.mail+'\nDomicilio: '+d.dom+'\nBien: '+d.bien+(d.monto?' · S/ '+d.monto:'')+'\nDetalle: '+d.detalle+'\nPedido: '+d.pedido;
+    document.getElementById('hw').onclick=function(){window.open('https://wa.me/'+F.whatsapp+'?text='+encodeURIComponent(msg),'_blank','noopener')};
+    document.getElementById('hp').onclick=function(){window.print()};
+    document.getElementById('hn').onclick=function(){h.hidden=true;f.hidden=false;f.reset();scrollTo(0,0)};
+  }
+  f.addEventListener('submit',function(e){
+    e.preventDefault();
+    var v=new FormData(f),miss=['nombre','doc','tel','mail','dom','bien','detalle','pedido'].some(function(k){return !String(v.get(k)||'').trim()});
+    if(miss||!f.mail.checkValidity()||!f.ok.checked){er.textContent='Completa todos los campos obligatorios, revisa tu correo y acepta la declaración.';er.hidden=false;return}
+    var tdoc=String(v.get('tdoc')),doc=String(v.get('doc')).trim(),mal='';
+    if(!/^9\d{8}$/.test(String(v.get('tel'))))mal='El teléfono debe ser un celular de 9 dígitos que empiece con 9.';
+    else if(tdoc==='DNI'&&!/^\d{8}$/.test(doc))mal='El DNI debe tener 8 dígitos.';
+    else if(tdoc==='RUC'&&!/^\d{11}$/.test(doc))mal='El RUC debe tener 11 dígitos.';
+    else if(tdoc==='Carné de extranjería'&&!/^[0-9a-z]{9,12}$/i.test(doc))mal='El carné de extranjería debe tener de 9 a 12 caracteres.';
+    else if(tdoc==='Pasaporte'&&!/^[0-9a-z]{6,12}$/i.test(doc))mal='El pasaporte debe tener de 6 a 12 caracteres.';
+    if(mal){er.textContent=mal;er.hidden=false;return}
+    er.hidden=true;
+    var n=new Date(),
+    num='HR-'+n.getFullYear()+p(n.getMonth()+1)+p(n.getDate())+'-'+p(n.getHours())+p(n.getMinutes())+p(n.getSeconds()),
+    fecha=p(n.getDate())+'/'+p(n.getMonth()+1)+'/'+n.getFullYear()+' '+p(n.getHours())+':'+p(n.getMinutes()),
+    d={num:num,fecha:fecha,tipo:v.get('tipo'),nombre:v.get('nombre').trim(),doc:v.get('tdoc')+' '+v.get('doc').trim(),tel:v.get('tel').trim(),mail:v.get('mail').trim(),dom:v.get('dom').trim(),bien:v.get('bien').trim(),monto:(v.get('monto')||'').trim(),detalle:v.get('detalle').trim(),pedido:v.get('pedido').trim()};
+    var lbl=bt.textContent;bt.disabled=true;bt.textContent='Enviando…';
+    var envio=window.fjEnviar?window.fjEnviar({form:'reclamo',tipo:d.tipo,nombre:d.nombre,tdoc:v.get('tdoc'),doc:v.get('doc').trim(),tel:d.tel,mail:d.mail,dom:d.dom,bien:d.bien,monto:d.monto,detalle:d.detalle,pedido:d.pedido,acepta:true,web:v.get('web')||''}):Promise.resolve(null);
+    envio.then(function(r){bt.disabled=false;bt.textContent=lbl;if(r&&r.ok&&r.num)d.num=r.num;render(d,r)});
+  });
+})();
+</script>
+</body>
+</html>

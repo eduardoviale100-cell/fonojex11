@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<meta name="robots" content="noindex">
+<title>Estado del registro · FonoJex Pro</title>
+<style>body{font-family:Arial,sans-serif;max-width:640px;margin:32px auto;padding:0 16px;color:#1b1340}pre{white-space:pre-wrap;word-break:break-all;background:#f5f3ff;padding:14px;border-radius:10px}@media(prefers-color-scheme:dark){body{background:#0f0a1f;color:#ede9fe}pre{background:#1d1636}}</style>
+</head>
+<body>
+<h1>Estado del registro</h1>
+<p>Esta prueba no guarda datos ni envía correos.</p>
+<pre id="o">Probando…</pre>
+<script src="js/config.js"></script>
+<script>
+(function () {
+  var o = document.getElementById('o'), url = (window.FJ || {}).scriptUrl, L = ['URL: ' + url];
+  function pinta() { o.textContent = L.join('\n\n'); }
+  function probar(nombre, opciones, bien) {
+    return fetch(url, opciones).then(function (r) { return r.text(); }).then(function (x) {
+      var j;
+      try { j = JSON.parse(x); } catch (e) { L.push('FALLA ' + nombre + ': Google devolvió una página y no datos. Revisa el acceso "Cualquier usuario" y publica una nueva versión.'); return pinta(); }
+      L.push((bien(j) ? 'OK ' : 'REVISAR ') + nombre + ': ' + x); pinta();
+    }).catch(function (e) { L.push('FALLA ' + nombre + ': no se pudo conectar (' + e.message + '). Suele ser el acceso distinto de "Cualquier usuario", una URL incorrecta o un bloqueador del navegador.'); pinta(); });
+  }
+  probar('1. Lectura', { cache: 'no-store' }, function (j) { return j.ok && j.version === 'e11' && j.estado && j.estado.hoja === 'ok'; })
+    .then(function () {
+      return probar('2. Envío', { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify({ form: 'prueba' }) },
+        function (j) { return j.error === 'formulario_desconocido'; });
+    }).then(function () { L.push('Prueba terminada.'); pinta(); });
+})();
+</script>
+</body>
+</html>
